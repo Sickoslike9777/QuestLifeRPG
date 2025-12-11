@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&display=swap');
+
+:root {
+    /* --- ЦВЕТА (NEON SPACE) --- */
+    --bg-deep: #050508;
+    --primary: #00a8ff; /* Яркий синий */
+    --accent: #0097e6;  /* Глубокий синий */
+    --gold: #ffd700;    /* Золото */
+    --red: #ff4757;     /* Неоновый красный */
+    --glass-bg: rgba(20, 20, 35, 0.8);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    --font-main: 'Exo 2', sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    margin: 0; padding: 0;
+    background-color: var(--bg-deep);
+    /* Фон: Космос */
+    background-image: 
+        radial-gradient(at 50% 0%, rgba(0, 168, 255, 0.15) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+        url('https://www.transparenttextures.com/patterns/stardust.png');
+    background-attachment: fixed;
+    color: #fff;
+    font-family: var(--font-main);
+    font-size: 14px;
+    min-height: 100vh; overflow-x: hidden;
+}
+
+/* ГЛАВНЫЙ КОНТЕЙНЕР */
+.main-layout { display: flex; justify-content: center; min-height: 100vh; width: 100%; }
+.app-container { 
+    width: 100%; max-width: 450px; 
+    padding: 15px; 
+    padding-bottom: 120px; /* Большой отступ снизу для меню */
+    display: flex; flex-direction: column; gap: 15px;
+    position: relative; z-index: 1;
+}
+
+/* --- ЭКРАН ПРИВЕТСТВИЯ (ФИКС: ПОВЕРХ ВСЕГО) --- */
+.welcome-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #050508;
+    background-image: radial-gradient(circle at center, #1a1a2e 0%, #000 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 9999; /* Самый верхний слой */
+    padding: 20px; text-align: center;
+}
+.welcome-content { width: 100%; max-width: 350px; }
+.glitch-title { font-size: 2.5rem; font-weight: 800; color: #fff; text-transform: uppercase; margin-bottom: 20px; }
+
+/* --- СТЕКЛЯННЫЕ ПАНЕЛИ --- */
+.glass-panel, .hero-shrine, .boss-panel, .shop-card, .task-card, .skill-card, .habit-card, .modal-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: var(--glass-border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    position: relative; overflow: hidden;
+}
+
+/* --- ЗАГОЛОВКИ --- */
+h2, h3, h4 { font-weight: 800; text-transform: uppercase; margin: 0 0 10px 0; letter-spacing: 0.5px; }
+.section-title { 
+    font-size: 0.9rem; color: var(--primary); display: flex; align-items: center; gap: 8px; 
+    margin-bottom: 12px; font-weight: 800; text-transform: uppercase;
+}
+
+/* --- КНОПКИ --- */
+.btn-primary, .quest-add, .habit-add, .skill-btn, .shop-buy-btn, .btn-start-game {
+    width: 100%; padding: 12px; border: none; border-radius: 12px;
+    font-family: var(--font-main); font-weight: 800; text-transform: uppercase; cursor: pointer;
+    color: #fff; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 5px;
+    font-size: 0.85rem;
+}
+.quest-add { background: linear-gradient(90deg, #00a8ff, #0097e6); box-shadow: 0 4px 15px rgba(0, 168, 255, 0.3); }
+.habit-add { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); }
+.btn-start-game { background: #fff; color: #000; font-size: 1rem; margin-top: 20px; }
+
+/* --- ПРОФИЛЬ ГЕРОЯ (ЦЕНТР) --- */
+.hero-profile-wrapper { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.hero-shrine { width: 100%; display: flex; flex-direction: column; align-items: center; border-top: 2px solid var(--primary); }
+
+/* Аватар */
+.hero-pedestal { 
+    width: 110px; height: 110px; position: relative; 
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 50%; border: 2px solid var(--primary);
+    box-shadow: 0 0 20px var(--primary);
+    background: rgba(0,0,0,0.3); margin-bottom: 15px;
+}
+.hero-image-main { width: 70%; height: 70%; object-fit: contain; z-index: 2; }
+.hero-level-badge {
+    position: absolute; bottom: -5px; background: var(--gold); color: #000;
+    width: 26px; height: 26px; border-radius: 50%; font-weight: 800; font-size: 12px;
+    display: flex; justify-content: center; align-items: center; border: 2px solid #fff; z-index: 3;
+}
+
+/* Имя и Статы */
+.hero-title-box { text-align: center; width: 100%; margin-bottom: 20px; }
+.hero-name { font-size: 1.5rem; color: var(--gold); margin-bottom: 5px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+.hp-bar-mini { width: 100px; height: 6px; background: #333; border-radius: 3px; margin: 0 auto; overflow: hidden; }
+.hp-fill { height: 100%; background: var(--red); }
+
+.stats-row { display: flex; justify-content: center; gap: 20px; width: 100%; margin-bottom: 20px; }
+.stat-orb { 
+    width: 50px; height: 50px; border-radius: 50%; 
+    border: 2px solid var(--gold); background: rgba(0,0,0,0.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+}
+.orb-val { font-weight: 800; font-size: 13px; color: #fff; }
+.orb-label { position: absolute; bottom: -20px; font-size: 10px; color: #888; text-transform: uppercase; }
+
+/* Инвентарь (Сетка) */
+.inventory-section { width: 100%; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+.section-divider { font-size: 0.8rem; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; text-align: center; font-weight: bold; }
+.inventory-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.inventory-item-mini { 
+    aspect-ratio: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); 
+    border-radius: 8px; display: flex; justify-content: center; align-items: center; cursor: pointer;
+}
+.inventory-item-mini img { width: 80%; }
+
+/* --- БОСС --- */
+.boss-panel { border: 1px solid var(--red); box-shadow: 0 0 20px rgba(244, 63, 94, 0.2); background: linear-gradient(180deg, rgba(40,10,10,0.8), rgba(20,20,35,0.8)); }
+.boss-video-frame {
+    width: 100%; aspect-ratio: 16/9; background: #000; border: 1px solid var(--red);
+    border-radius: 12px; overflow: hidden; margin-bottom: 10px;
+}
+.boss-video { width: 100%; height: 100%; object-fit: cover; }
+.boss-hp-bar { height: 8px; background: rgba(0,0,0,0.5); border-radius: 4px; overflow: hidden; margin-top: 5px; }
+.boss-hp-fill { height: 100%; background: var(--red); box-shadow: 0 0 10px var(--red); }
+
+/* --- МАГАЗИН (СЕТКА) --- */
+.shop-tabs { display: flex; gap: 8px; margin-bottom: 15px; overflow-x: auto; }
+.shop-tab { padding: 6px 14px; background: rgba(255,255,255,0.1); border-radius: 20px; font-size: 0.8rem; color: #aaa; border: none; cursor: pointer; white-space: nowrap; }
+.shop-tab.active { background: #fff; color: #000; font-weight: bold; }
+
+.shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shop-card { 
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    background: rgba(30,30,45,0.6); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 12px;
+}
+.shop-img-glow { width: 50px; height: 50px; background: rgba(0, 168, 255, 0.1); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 8px; }
+.shop-img-glow img { width: 35px; height: 35px; }
+.shop-btn-buy { margin-top: auto; background: rgba(255,255,255,0.1); color: #ccc; font-size: 0.8rem; padding: 8px; }
+.shop-btn-buy.affordable { background: var(--gold); color: #000; }
+
+/* --- НИЖНЯЯ ПАНЕЛЬ (КРУГ КАК НА СКРИНЕ) --- */
+.mobile-bottom-nav {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 90%; max-width: 400px; height: 65px;
+    background: #0f0f15; /* Плотный темный фон */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 35px;
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 0 10px;
+    z-index: 1000; box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+}
+
+.mobile-nav-item {
+    background: none; border: none; color: #666;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 50px; font-size: 10px; font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+.mobile-nav-item svg { width: 22px; height: 22px; margin-bottom: 3px; }
+.mobile-nav-item.active { color: #fff; }
+.mobile-nav-item.active svg { color: var(--primary); transform: translateY(-2px); }
+
+/* ЦЕНТРАЛЬНАЯ КНОПКА (СИНИЙ КРУГ) */
+.mobile-nav-item.active-circle {
+    width: 55px; height: 55px; background: var(--primary);
+    border-radius: 50%; 
+    display: flex; justify-content: center; align-items: center;
+    transform: translateY(-25px); /* Поднимаем */
+    box-shadow: 0 0 20px rgba(0, 168, 255, 0.5);
+    color: white !important;
+    border: 4px solid var(--bg-dark); /* Обводка под цвет фона */
+}
+.mobile-nav-item.active-circle svg { margin: 0; width: 26px; height: 26px; color: #fff; transform: none; }
+.mobile-nav-item.active-circle span { display: none; }
+
+/* УТИЛИТЫ */
+.game-notification { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #222; border: 1px solid var(--primary); padding: 8px 16px; border-radius: 20px; z-index: 2000; color: #fff; }
+.magic-input { width: 100%; background: rgba(0,0,0,0.5); border: 1px solid #444; color: #fff; padding: 8px; border-radius: 8px; margin-bottom: 10px; }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; display: flex; justify-content: center; align-items: center; }
+.modal-box { width: 90%; max-width: 320px; }
+.logout-btn-profile { background: none; border: none; color: #666; cursor: pointer; }
+.floating-text { position: absolute; font-weight: bold; font-size: 1.5rem; text-shadow: 0 0 5px #000; pointer-events: none; animation: floatUp 1s forwards; }
+@keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-50px); opacity: 0; } }
+@keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
